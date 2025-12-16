@@ -11,7 +11,7 @@ const JSON_FILE_PATH = path.join(JSON_FOLDER, "surfaces.json");
 async function main() {
   console.log("[yaml2json][INFO] Combining YAML file(s) to JSON...");
 
-  const output: { [key: string]: string } = {};
+  const output = {};
   
   try {
     const yamlList = await getYamlList(YAML_FOLDER);
@@ -21,7 +21,7 @@ async function main() {
       const filePath = path.join(YAML_FOLDER, yamlFile);
       const fileContents = await fs.readFile(filePath, "utf-8");
 
-      output[fileKey] = yaml.load(fileContents) as string;
+      output[fileKey] = yaml.load(fileContents);
     }
 
     const jsonOutput = JSON.stringify(output, null, 2);
@@ -41,8 +41,8 @@ main();
 | HELPERS |
 **********/
 
-async function getYamlList(dir: string) {
+async function getYamlList(dir) {
   const fileList = await fs.readdir(dir);
 
-  return fileList.filter((fileName: string) => fileName.endsWith(".yaml") || fileName.endsWith(".yml"));
+  return fileList.filter((fileName) => fileName.endsWith(".yaml") || fileName.endsWith(".yml"));
 }
