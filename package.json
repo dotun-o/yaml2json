@@ -10,7 +10,7 @@
     "test": "jest",
     "build:copy:yaml": "shx cp -r ./src/yaml ./dist/",
     "build": "tsc && npm run build:copy:yaml",
-    "deploy": "aws s3 sync ./json/ s3://some-sgws-bucket/ --delete"
+    "deploy": "aws s3 sync ./json/ s3://prvbckt/yaml2json/ --delete"
   },
   "keywords": [],
   "author": "",
