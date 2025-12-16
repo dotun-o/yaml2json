@@ -1,0 +1,28 @@
+{
+  "name": "yaml2json",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "main": "yaml2json.js",
+  "scripts": {
+    "test": "jest",
+    "build:copy:yaml": "shx cp -r ./src/yaml ./dist/",
+    "build": "tsc && npm run build:copy:yaml",
+    "deploy": "aws s3 sync ./json/ s3://some-sgws-bucket/ --delete"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.0.2",
+    "shx": "^0.4.0",
+    "typescript": "^5.9.3"
+  }
+}

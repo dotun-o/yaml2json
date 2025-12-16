@@ -1,0 +1,17 @@
+/node_modules
+
+/build
+/dist
+
+*.env*
+
+*.log
+*.tmp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDEs
+idea/
+.vscode/
