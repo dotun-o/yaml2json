@@ -47,17 +47,11 @@ jobs:
           # aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
 
-      - name: PRINT 2
-        run: pwd && ls
-
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
           name: build-artifact
           path: dist
-
-      - name: PRINT 3
-        run: pwd && ls
 
       - name: Deploy to production server
         run: aws s3 sync ./dist/ s3://prvbckt/yaml2json/ --delete
