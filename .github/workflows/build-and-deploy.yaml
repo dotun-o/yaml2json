@@ -24,8 +24,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        run: pwd
-        run: ls
+
+      - name: PRINT 1
+        run: pwd && ls
 
       # - name: Build
       #   run: npm run build
@@ -48,11 +49,11 @@ jobs:
           # aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
 
-      - name: Deploy to production server
-        run: pwd
-        run: ls
-        run: npm run deploy
+      - name: PRINT 2
+        run: pwd && ls
 
+      - name: Deploy to production server
+        run: npm run deploy
 
       # - name: Download build artifact
       #   uses: actions/download-artifact@v4
