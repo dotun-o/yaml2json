@@ -25,17 +25,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: PRINT 1
-        run: pwd && ls
-
-      # - name: Build
-      #   run: npm run build
+      - name: Build
+        run: npm run convert
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: build-artifact
           path: ./src/json
+          retention-days: 1
 
   deploy:
     runs-on: ubuntu-latest
