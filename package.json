@@ -8,7 +8,7 @@
   "main": "yaml2json.js",
   "scripts": {
     "test": "jest",
-    "deploy": "aws s3 sync ./json/ s3://prvbckt/yaml2json/ --delete"
+    "deploy": "aws s3 sync ./src/json/ s3://prvbckt/yaml2json/ --delete"
   },
   "keywords": [],
   "author": "",
