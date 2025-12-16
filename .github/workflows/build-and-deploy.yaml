@@ -31,11 +31,11 @@ jobs:
       # - name: Build
       #   run: npm run build
 
-      # - name: Upload artifact
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     name: build-artifact
-      #     path: dist
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifact
+          path: ./src/json
 
   deploy:
     runs-on: ubuntu-latest
@@ -52,17 +52,14 @@ jobs:
       - name: PRINT 2
         run: pwd && ls
 
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifact
+          path: dist
+
+      - name: PRINT 3
+        run: pwd && ls
+
       - name: Deploy to production server
-        run: npm run deploy
-
-      # - name: Download build artifact
-      #   uses: actions/download-artifact@v4
-      #   with:
-      #     name: build-artifact
-      #     path: dist
-
-      # - name: Deploy to production server
-      #   run: |
-      #     echo "Deploying the artifact to the server..."
-      #     # Add your specific deployment commands here (e.g., rsync, cloud provider CLI commands)
-      #     # Example: scp -r dist/* user@server:/var/www/html/
+        run: aws s3 sync ./dist/ s3://prvbckt/yaml2json/ --delete
