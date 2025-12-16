@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+permissions:
+  # for OIDC
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
